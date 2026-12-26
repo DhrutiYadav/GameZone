@@ -1,11 +1,31 @@
 
-import Navbar from "./components/Navbar";
+
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+import MainLayout from "./layouts/MainLayout";
+
+import Home from "./pages/Home";
+import Games from "./pages/Games";
+import Discover from "./pages/Discover";
+import News from "./pages/News";
+import Community from "./pages/Community";
+import Support from "./pages/Support";
 
 function App() {
   return (
-    <div className="min-h-screen bg-[#090511]">
-      <Navbar />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<MainLayout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/games" element={<Games />} />
+          <Route path="/discover" element={<Discover />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/community" element={<Community />} />
+          <Route path="/support" element={<Support />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
 

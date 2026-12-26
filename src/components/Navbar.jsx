@@ -1,24 +1,33 @@
+
 import { useState } from "react";
+import { NavLink, Link } from "react-router-dom";
 import { Gamepad2, Search, Menu, X } from "lucide-react";
 
 function Navbar() {
 	const [isMenuOpen, setIsMenuOpen] = useState(false);
 
 	const navLinks = [
-		"Home",
-		"Games",
-		"Discover",
-		"News",
-		"Community",
-		"Support",
+		{ name: "Home", path: "/" },
+		{ name: "Games", path: "/games" },
+		{ name: "Discover", path: "/discover" },
+		{ name: "News", path: "/news" },
+		{ name: "Community", path: "/community" },
+		{ name: "Support", path: "/support" },
 	];
+
+	const getNavLinkClass = ({ isActive }) =>
+		`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+			isActive
+				? "bg-purple-700/40 text-white border border-purple-500/50 shadow-[0_0_15px_rgba(168,85,247,0.3)]"
+				: "text-gray-300 hover:text-fuchsia-400 hover:bg-purple-500/10"
+		}`;
 
 	return (
 		<nav className="w-full bg-[#090511] border-b border-purple-900/40">
 			<div className="max-w-[1500px] mx-auto px-6 lg:px-10">
 				<div className="h-[75px] flex items-center justify-between gap-6">
 					{/* Logo */}
-					<a href="/" className="flex items-center gap-3 shrink-0">
+					<Link to="/" className="flex items-center gap-3 shrink-0">
 						<Gamepad2
 							size={42}
 							className="text-fuchsia-500 drop-shadow-[0_0_10px_#d946ef]"
@@ -27,22 +36,19 @@ function Navbar() {
 						<span className="text-2xl md:text-3xl font-bold text-white">
 							Game<span className="text-fuchsia-500">Zone</span>
 						</span>
-					</a>
+					</Link>
 
 					{/* Desktop Navigation */}
 					<div className="hidden lg:flex items-center gap-2">
-						{navLinks.map((link, index) => (
-							<a
-								key={link}
-								href={index === 0 ? "/" : `#${link.toLowerCase()}`}
-								className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-									index === 0
-										? "bg-purple-700/40 text-white border border-purple-500/50 shadow-[0_0_15px_rgba(168,85,247,0.3)]"
-										: "text-gray-300 hover:text-fuchsia-400 hover:bg-purple-500/10"
-								}`}
+						{navLinks.map((link) => (
+							<NavLink
+								key={link.path}
+								to={link.path}
+								end={link.path === "/"}
+								className={getNavLinkClass}
 							>
-								{link}
-							</a>
+								{link.name}
+							</NavLink>
 						))}
 					</div>
 
@@ -73,6 +79,7 @@ function Navbar() {
 						onClick={() => setIsMenuOpen(!isMenuOpen)}
 						className="lg:hidden text-fuchsia-400 p-2"
 						aria-label="Toggle navigation menu"
+						aria-expanded={isMenuOpen}
 					>
 						{isMenuOpen ? <X size={27} /> : <Menu size={27} />}
 					</button>
@@ -82,14 +89,21 @@ function Navbar() {
 				{isMenuOpen && (
 					<div className="lg:hidden pb-5 flex flex-col gap-3 border-t border-purple-900/40 pt-4">
 						{navLinks.map((link) => (
-							<a
-								key={link}
-								href={`#${link.toLowerCase()}`}
+							<NavLink
+								key={link.path}
+								to={link.path}
+								end={link.path === "/"}
 								onClick={() => setIsMenuOpen(false)}
-								className="text-gray-300 hover:text-fuchsia-400 px-3 py-2 rounded-lg hover:bg-purple-500/10"
+								className={({ isActive }) =>
+									`px-3 py-2 rounded-lg transition-all ${
+										isActive
+											? "bg-purple-700/40 text-white border border-purple-500/50"
+											: "text-gray-300 hover:text-fuchsia-400 hover:bg-purple-500/10"
+									}`
+								}
 							>
-								{link}
-							</a>
+								{link.name}
+							</NavLink>
 						))}
 
 						<div className="flex gap-3 pt-2">
