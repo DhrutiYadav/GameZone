@@ -72,17 +72,11 @@ function Home() {
 						<div className="relative z-10 flex items-center justify-center">
 							<div className="absolute w-64 h-64 sm:w-80 sm:h-80 rounded-full border border-fuchsia-500/40 blur-[2px] shadow-[0_0_70px_rgba(217,70,239,0.4)]" />
 
-							{/* <Gamepad2
-								className="w-64 h-64 sm:w-80 sm:h-80 text-fuchsia-400 drop-shadow-[0_0_20px_rgba(217,70,239,0.9)]"
-								strokeWidth={1.1}
-							/> */}
-
 							<img
 								src={heroController}
 								alt="Neon 3D Gaming Controller"
 								className="relative z-10 w-full max-w-[550px] object-contain drop-shadow-[0_0_35px_rgba(217,70,239,0.4)]"
 							/>
-
 						</div>
 
 						{/* Bottom Neon Platform */}
