@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-
+import React, { useState, useEffect } from "react";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 const TicTacToe = () => {
 	const winningCombinations = [
 		[0, 1, 2],
@@ -29,6 +29,23 @@ const TicTacToe = () => {
 	const [gameOver, setGameOver] = useState(false);
 	const [winner, setWinner] = useState(null);
 	const [winningCells, setWinningCells] = useState([]);
+
+	const [showConfetti, setShowConfetti] = useState(false);
+
+	useEffect(() => {
+		if (!winner) {
+			setShowConfetti(false);
+			return;
+		}
+
+		setShowConfetti(true);
+
+		const timer = setTimeout(() => {
+			setShowConfetti(false);
+		}, 3000);
+
+		return () => clearTimeout(timer);
+	}, [winner]);
 
 	// Update player names anytime
 	const handleNameChange = (player, value) => {
@@ -150,7 +167,6 @@ const TicTacToe = () => {
 								aria-label="Player X name"
 								className="w-full mt-2 text-center font-semibold text-lg bg-transparent text-white outline-none border-b border-transparent focus:border-purple-500 placeholder:text-gray-500"
 							/>
-
 						</div>
 
 						{/* Player O */}
@@ -172,44 +188,71 @@ const TicTacToe = () => {
 								aria-label="Player O name"
 								className="w-full mt-2 text-center font-semibold text-lg bg-transparent text-white outline-none border-b border-transparent focus:border-pink-400 placeholder:text-gray-500"
 							/>
-
 						</div>
 					</div>
 
 					{/* Center: Game */}
-					<div className="text-center">
+					<div className="text-center relative">
+						{showConfetti && (
+							<div className="absolute inset-0 z-20 pointer-events-none">
+								<DotLottieReact
+									src="/animations/confetti.lottie"
+									autoplay
+									loop={false}
+									style={{
+										width: "100%",
+										height: "100%",
+									}}
+								/>
+							</div>
+						)}
 						<h1 className="text-4xl md:text-5xl font-bold mb-3">Tic-Tac-Toe</h1>
 
 						<p className="text-gray-400 mb-8">
 							Challenge your opponent and get three in a row!
 						</p>
+						<div className={`relative ${gameOver ? "celebration-pop" : ""}`}>
+							
 
-						<p className="text-gray-300 text-lg mb-5">
-							{winner ? (
-								<span
-									className={
-										winner === "X" ? "text-purple-500" : "text-pink-400"
-									}
-								>
-									{getPlayerName(winner)} Wins! 🎉
-								</span>
-							) : gameOver ? (
-								<span className="text-white">It's a Draw!</span>
-							) : (
-								<>
-									Your Turn:
+							{/* Winner / Draw Message */}
+							<p className="text-gray-300 text-lg mb-5">
+								{winner ? (
 									<span
-										className={`font-bold ml-2 ${
-											currentPlayer === "X"
-												? "text-purple-500"
-												: "text-pink-400"
-										}`}
+										className={
+											winner === "X" ? "text-purple-500" : "text-pink-400"
+										}
 									>
-										{getPlayerName(currentPlayer)}
+										{getPlayerName(winner)} Wins! 🎉
 									</span>
-								</>
+								) : gameOver ? (
+									<span className="text-white">It's a Draw!</span>
+								) : (
+									<>
+										Your Turn:
+										<span
+											className={`font-bold ml-2 ${
+												currentPlayer === "X"
+													? "text-purple-500"
+													: "text-pink-400"
+											}`}
+										>
+											{getPlayerName(currentPlayer)}
+										</span>
+									</>
+								)}
+							</p>
+
+							{/* Play Again Button */}
+							{gameOver && (
+								<button
+									type="button"
+									onClick={handleNewRound}
+									className="mb-5 bg-purple-600 hover:bg-purple-700 text-white font-semibold px-6 py-2 rounded-xl transition duration-300"
+								>
+									Play Again
+								</button>
 							)}
-						</p>
+						</div>
 
 						{/* 3x3 Board */}
 						<div className="grid grid-cols-3 max-w-sm mx-auto">
